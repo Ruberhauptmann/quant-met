@@ -38,10 +38,6 @@ PYBIND11_MODULE(quant_met_core, m) {
         .def_readonly("qgt_k", &bdg::FlatBandGeometryResult::qgt_k)
         .def_readonly("energies", &bdg::FlatBandGeometryResult::energies);
 
-    m.def("scale_matrix_parallel", &scale_matrix_parallel,
-          "Scales a complex matrix concurrently using OpenMP",
-          py::arg("input"), py::arg("factor"));
-
     m.def("gap_equation", py::overload_cast<>(&gap_equation),
           "Solve the three-orbital example self-consistently");
 
