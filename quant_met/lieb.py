@@ -107,7 +107,7 @@ def lieb_hamiltonian(
     hopping: float = 1.0,
     chemical_potential: float = 0.0,
 ) -> ComplexArray:
-    """Return the Lieb lattice Hamiltonian in the ``(A, B, C)`` basis.
+    r"""Return the Lieb lattice Hamiltonian in the ``(A, B, C)`` basis.
 
     A is the corner site, B and C are the edge-center sites.  Uses reduced
     coordinates.

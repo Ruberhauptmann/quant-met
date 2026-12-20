@@ -38,8 +38,8 @@ tests.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from collections.abc import Callable
+from dataclasses import dataclass
 from functools import partial
 
 import numpy as np
@@ -410,7 +410,11 @@ def _superfluid_weight_components_raw(
     conventional = np.zeros((2, 2), dtype=float)
 
     for k_index, (k, weight) in enumerate(zip(points, w, strict=True)):
-        def bdg_at(q: FloatArray) -> ComplexArray:
+        def bdg_at(
+            q: FloatArray,
+            k: FloatArray = k,
+            k_index: int = k_index,
+        ) -> ComplexArray:
             h_q_minus_k = np.asarray(hamiltonian(q - k), dtype=np.complex128)
             return bdg_hamiltonian(h_k[k_index], h_q_minus_k, delta)
 
@@ -450,17 +454,26 @@ def _superfluid_weight_components_raw(
             np.asarray(hamiltonian(-k), dtype=np.complex128)
         )
 
-        def to_hole_band(matrix: ComplexArray) -> ComplexArray:
+        def to_hole_band(
+            matrix: ComplexArray,
+            hole_eigenvectors: ComplexArray = hole_eigenvectors,
+        ) -> ComplexArray:
             return hole_eigenvectors.T @ matrix[n_orbitals:, n_orbitals:] @ hole_eigenvectors.conj()
 
-        def hole_to_nambu(matrix: ComplexArray) -> ComplexArray:
+        def hole_to_nambu(
+            matrix: ComplexArray,
+            hole_eigenvectors: ComplexArray = hole_eigenvectors,
+        ) -> ComplexArray:
             result = np.zeros((n_bdg, n_bdg), dtype=np.complex128)
             result[n_orbitals:, n_orbitals:] = (
                 hole_eigenvectors.conj() @ matrix @ hole_eigenvectors.T
             )
             return result
 
-        def to_bdg(matrix: ComplexArray) -> ComplexArray:
+        def to_bdg(
+            matrix: ComplexArray,
+            eigenvectors: ComplexArray = eigenvectors,
+        ) -> ComplexArray:
             return eigenvectors.conj().T @ matrix @ eigenvectors
 
         hole_a = [to_hole_band(matrix) for matrix in first_q_derivative]
@@ -502,10 +515,18 @@ def _superfluid_weight_components_raw(
                         mean_fermi = 1.0 / (1.0 + exp_positive)
                     coefficients[a, b] = -beta * mean_fermi * (1.0 - mean_fermi)
 
-        def linear_response(matrix: ComplexArray) -> float:
+        def linear_response(
+            matrix: ComplexArray,
+            first_derivative: FloatArray = first_derivative,
+        ) -> float:
             return float(np.sum(first_derivative * np.real(np.diag(matrix))))
 
-        def quadratic_response(left: ComplexArray, right: ComplexArray) -> float:
+        def quadratic_response(
+            left: ComplexArray,
+            right: ComplexArray,
+            second_derivative: FloatArray = second_derivative,
+            coefficients: FloatArray = coefficients,
+        ) -> float:
             diagonal = np.sum(
                 second_derivative * np.real(np.diag(left) * np.diag(right))
             )

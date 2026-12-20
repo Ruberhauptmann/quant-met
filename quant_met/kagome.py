@@ -108,7 +108,7 @@ def kagome_hamiltonian(
     hopping: float = 1.0,
     chemical_potential: float = 0.0,
 ) -> ComplexArray:
-    """Return the Kagome lattice Hamiltonian in the ``(A, B, C)`` basis.
+    r"""Return the Kagome lattice Hamiltonian in the ``(A, B, C)`` basis.
 
     Uses reduced coordinates where the nearest-neighbor distance corresponds
     to a phase of ``pi``.  The Hamiltonian is:

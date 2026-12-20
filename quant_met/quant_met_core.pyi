@@ -4,8 +4,10 @@ from collections.abc import Callable
 import numpy as np
 import numpy.typing as npt
 
-Hamiltonian = Callable[[npt.NDArray[np.float64]], np.ndarray]
-Derivative = Callable[[npt.NDArray[np.float64], int], np.ndarray]
+KPoint: typing.TypeAlias = tuple[float, float, float]
+FormFactor: typing.TypeAlias = Callable[[KPoint], complex]
+Hamiltonian: typing.TypeAlias = Callable[[npt.NDArray[np.float64]], np.ndarray]
+Derivative: typing.TypeAlias = Callable[[npt.NDArray[np.float64], int], np.ndarray]
 
 
 @typing.overload
@@ -21,6 +23,8 @@ def gap_equation(
     hubbard_int_orbital_basis: np.ndarray,
     delta_orbital_basis: np.ndarray,
     beta: float,
+    k_points: list[KPoint] | None = None,
+    form_factor: FormFactor | None = None,
 ) -> np.ndarray:
     """Calculate one BdG gap-equation iteration."""
 
@@ -35,6 +39,8 @@ def self_consistency_loop(
     max_iter: int,
     delta_init: np.ndarray,
     mixing: float = 0.2,
+    k_points: list[KPoint] | None = None,
+    form_factor: FormFactor | None = None,
 ) -> np.ndarray:
     """Solve the BdG gap equation self-consistently."""
 
@@ -87,6 +93,21 @@ def superfluid_weight(
     richardson: bool = True,
 ) -> SuperfluidWeightResult:
     """Total fixed-gap superfluid weight for a supplied Hamiltonian."""
+
+
+def superfluid_weight_self_consistent(
+    hamiltonian: Hamiltonian,
+    k_points: np.ndarray,
+    weights: np.ndarray,
+    hubbard_int_orbital_basis: np.ndarray,
+    temperature: float = 0.0,
+    q_step: float = 0.005,
+    richardson: bool = True,
+    epsilon: float = 1e-4,
+    max_iter: int = 2000,
+    mixing: float = 0.2,
+) -> SuperfluidWeightResult:
+    """Self-consistent superfluid weight for a supplied Hamiltonian."""
 
 
 def superfluid_weight_components(
