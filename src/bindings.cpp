@@ -5,7 +5,6 @@
 
 #include "bdg_response.h"
 #include "bdg_solver.h"
-#include "quant_met.h"
 
 namespace py = pybind11;
 
