@@ -30,10 +30,12 @@ quant_met/
 │   ├── bdg_solver.h
 │   ├── bdg_response.h
 │   └── quant_met.h
-├── examples/                   # Example scripts
 ├── tests/                      # Python and C++ tests
 └── CMakeLists.txt              # Build configuration
 ```
+
+Example scripts and their outputs live in the sibling directory
+`../quant-met-projects/`.
 
 ### Dependencies
 
@@ -72,32 +74,38 @@ cmake --build build
 
 ## Quick Start
 
+Example scripts live in model subfolders of the sibling `../quant-met-projects/`
+directory (e.g. `square-lattice/`, `decorated-graphene/`). Run them from the
+repo root with the repo's own environment (`.venv/bin/python`, which has the
+compiled `quant_met` package and Matplotlib installed). `PYTHONPATH` points at
+the examples directory so the shared helper `bdg_temperature.py` resolves:
+
 ### Square lattice gap vs temperature
 
 ```bash
-uv run --with matplotlib python examples/square_lattice_gap_vs_temperature.py
+PYTHONPATH=../quant-met-projects .venv/bin/python ../quant-met-projects/square-lattice/square_lattice_gap_vs_temperature.py
 ```
 
 ### Decorated graphene
 
 ```bash
 # Gap vs temperature
-uv run --with matplotlib python examples/decorated_graphene_gap_vs_temperature.py
+PYTHONPATH=../quant-met-projects .venv/bin/python ../quant-met-projects/decorated-graphene/decorated_graphene_gap_vs_temperature.py
 
 # Gap vs pairing momentum q
-uv run --with matplotlib python examples/decorated_graphene_gap_vs_q.py
+PYTHONPATH=../quant-met-projects .venv/bin/python ../quant-met-projects/decorated-graphene/decorated_graphene_gap_vs_q.py
 
 # Superfluid weight
-python examples/decorated_graphene_superfluid_weight.py
+PYTHONPATH=../quant-met-projects .venv/bin/python ../quant-met-projects/decorated-graphene/decorated_graphene_superfluid_weight.py
 
 # Superfluid weight vs decoration hopping V
-python examples/decorated_graphene_superfluid_weight_vs_v.py
+PYTHONPATH=../quant-met-projects .venv/bin/python ../quant-met-projects/decorated-graphene/decorated_graphene_superfluid_weight_vs_v.py
 ```
 
 ### Convergence benchmark
 
 ```bash
-uv run --with matplotlib python examples/decorated_graphene_convergence.py
+PYTHONPATH=../quant-met-projects .venv/bin/python ../quant-met-projects/decorated-graphene/decorated_graphene_convergence.py
 ```
 
 ## Python API
