@@ -27,6 +27,10 @@ target_link_libraries(quant_met_core PRIVATE
         pybind11::module
 )
 
+# Disable Eigen vectorization to work around ARM64 NEON bug in SelfAdjointEigenSolver
+# with complex matrices (Eigen 5.0.1 conj_helper<Packet1cd> missing pmul)
+target_compile_definitions(quant_met_core PRIVATE EIGEN_DONT_VECTORIZE)
+
 set_target_properties(quant_met_core PROPERTIES
         LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/quant_met"
 )
@@ -44,6 +48,7 @@ if(QUANT_MET_BUILD_TESTS)
             OpenMP::OpenMP_CXX
             Eigen3::Eigen
     )
+    target_compile_definitions(quant_met_test_core PRIVATE EIGEN_DONT_VECTORIZE)
 
     function(add_quant_met_test target source)
         add_executable(${target} ${source})

@@ -12,17 +12,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            arch: auto
           - os: ubuntu-24.04-arm
-            arch: auto
           #- os: windows-latest
-          #  arch: auto
           #- os: windows-11-arm
-          #  arch: auto
           - os: macos-15-intel
-            arch: x86_64
           - os: macos-14
-            arch: arm64
 
     steps:
       - uses: actions/checkout@v7
