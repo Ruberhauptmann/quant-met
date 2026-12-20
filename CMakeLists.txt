@@ -17,7 +17,7 @@ if(APPLE)
 endif()
 find_package(OpenMP REQUIRED)
 
-pybind11_add_module(quant_met_core src/bindings.cpp src/main.cpp src/bdg_solver.cpp src/bdg_response.cpp)
+pybind11_add_module(quant_met_core src/bindings.cpp src/bdg_solver.cpp src/bdg_response.cpp)
 
 target_include_directories(quant_met_core PRIVATE include)
 
