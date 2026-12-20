@@ -31,9 +31,7 @@ target_link_libraries(quant_met_core PRIVATE
 # with complex matrices (Eigen 5.0.1 conj_helper<Packet1cd> missing pmul)
 target_compile_definitions(quant_met_core PRIVATE EIGEN_DONT_VECTORIZE)
 
-set_target_properties(quant_met_core PROPERTIES
-        LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/quant_met"
-)
+install(TARGETS quant_met_core LIBRARY DESTINATION quant_met)
 
 option(QUANT_MET_BUILD_TESTS "Build native C++ tests" OFF)
 if(QUANT_MET_BUILD_TESTS)
